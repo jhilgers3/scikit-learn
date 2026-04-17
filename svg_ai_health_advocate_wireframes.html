@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SVG AI Health Advocate - Wireframe Review</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1456d9;
+      --primary-soft: #e8f0ff;
+      --border: #dbe4ef;
+      --success: #0f8f5f;
+      --warning: #ba7a00;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f3b97 0%, #1456d9 68%, #2b77f5 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 28px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 26px rgba(20, 86, 217, 0.28);
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin: 0 0 16px;
+      max-width: 760px;
+      color: #dbeafe;
+      font-size: 16px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      font-size: 13px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 6px 12px;
+    }
+
+    .note {
+      background: #fff3d8;
+      border: 1px solid #ffd98d;
+      color: #5f4300;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(244, 247, 251, 0.92);
+      backdrop-filter: blur(4px);
+      border-bottom: 1px solid var(--border);
+      margin: 0 -16px 14px;
+      padding: 10px 16px;
+    }
+
+    .nav-links {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      color: var(--primary);
+      text-decoration: none;
+      background: var(--primary-soft);
+      border: 1px solid #c7dafd;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+
+    section {
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 22px;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 10px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .id {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #143d93;
+      background: #e7efff;
+      border: 1px solid #c6d8ff;
+      border-radius: 7px;
+      padding: 3px 6px;
+      margin-bottom: 8px;
+    }
+
+    ul {
+      padding-left: 18px;
+      margin: 8px 0 0;
+    }
+
+    li {
+      margin-bottom: 4px;
+      font-size: 14px;
+      color: #1e293b;
+    }
+
+    .flow {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .flow ol {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .flow li {
+      margin-bottom: 7px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 14px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid #e8edf3;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-soft);
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      color: #334155;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      border-radius: 999px;
+      padding: 2px 8px;
+      border: 1px solid;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+
+    .tag.success {
+      color: var(--success);
+      border-color: #84e2be;
+      background: #e8fbf3;
+    }
+
+    .tag.warning {
+      color: var(--warning);
+      border-color: #ffd17c;
+      background: #fff7e6;
+    }
+
+    footer {
+      margin-top: 24px;
+      font-size: 13px;
+      color: #526175;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-links">
+      <a href="#structure">Figma Structure</a>
+      <a href="#smart-intake">Smart Intake</a>
+      <a href="#rx-optimizer">Rx Optimizer</a>
+      <a href="#transparency">Transparency Score</a>
+      <a href="#enrollment">Enrollment</a>
+      <a href="#retention">Check-Up Retention</a>
+      <a href="#prototype">Prototype Wiring</a>
+      <a href="#components">Components</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header class="hero">
+      <h1>SVG AI Health Advocate</h1>
+      <p>
+        Wireframe review page for the mobile-first MVP. This converts the prior screen map into a
+        single HTML artifact so you can quickly review scope, flow, and component requirements.
+      </p>
+      <div class="pill-row">
+        <span class="pill">Objective: Senior Health &amp; Wealth Platform</span>
+        <span class="pill">Mobile-First</span>
+        <span class="pill">Trust + Transparency + Retention</span>
+      </div>
+    </header>
+
+    <div class="note">
+      <strong>Review tip:</strong> Start with <em>Prototype Wiring</em> to see the full journey, then scan each
+      module for screen-level requirements.
+    </div>
+
+    <section id="structure">
+      <h2>Figma File Structure</h2>
+      <p class="muted">Recommended page map and design standards.</p>
+      <div class="two-col">
+        <div class="card">
+          <h3>Pages</h3>
+          <ul>
+            <li>00_Cover</li>
+            <li>01_Foundations</li>
+            <li>02_Components</li>
+            <li>03_Flows_SmartIntake</li>
+            <li>04_Flows_RxOptimizer</li>
+            <li>05_Flows_TransparencyScore</li>
+            <li>06_Flows_Enrollment</li>
+            <li>07_Flows_CheckUpRetention</li>
+            <li>08_Prototype_Map</li>
+            <li>09_Annotations_DevHandoff</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Frame Standards</h3>
+          <ul>
+            <li>Primary: 390 x 844</li>
+            <li>Small fallback: 360 x 800</li>
+            <li>4-column grid, 16px margins/gutters</li>
+            <li>Spacing scale: 4 / 8 / 12 / 16 / 24 / 32</li>
+            <li>Naming: [MODULE]-[SCREEN_ID]_[State]</li>
+            <li>Example: SI-SI-02_Default</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="smart-intake">
+      <h2>Smart Intake Flow</h2>
+      <p class="muted">TurboTax-style one-question-at-a-time intake to reduce friction and build trust.</p>
+      <div class="cards">
+        <article class="card">
+          <span class="id">SI-01</span>
+          <h3>Welcome / Trust Intro</h3>
+          <ul>
+            <li>Headline + low-anxiety framing</li>
+            <li>Trust badges and no-obligation copy</li>
+            <li>Primary CTA: Start</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="id">SI-02</span>
+          <h3>One-Question Card</h3>
+          <ul>
+            <li>Progress meter (step x of y)</li>
+            <li>Large answer options</li>
+            <li>"Why we ask this" helper</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="id">SI-03</span>
+          <h3>ZIP + Consent</h3>
+          <ul>
+            <li>ZIP capture late in flow</li>
+            <li>TCPA/email/SMS consent checks</li>
+            <li>CTA: See My Plan Options</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="id">SI-04</span>
+          <h3>Intake Complete</h3>
+          <ul>
+            <li>Personalized summary chips</li>
+            <li>CTA: Add medications for accuracy</li>
+            <li>Alternate path: Skip for now</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="rx-optimizer">
+      <h2>Prescription &amp; Cost Optimizer</h2>
+      <p class="muted">Upload or enter medications, then simulate annual total cost.</p>
+      <div class="cards">
+        <article class="card">
+          <span class="id">RX-01</span>
+          <h3>Medicine Cabinet Home</h3>
+          <ul>
+            <li>Manual add, upload photo, future import path</li>
+            <li>Empty vs populated medication states</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="id">RX-02</span>
+          <h3>Upload + OCR Processing</h3>
+          <ul>
+            <li>Camera/upload action</li>
+            <li>Processing state with fallback manual entry</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="id">RX-03</span>
+          <h3>OCR Review &amp; Confirm</h3>
+          <ul>
+            <li>Edit drug, dosage, frequency</li>
+            <li>Confidence tags: High / Medium / Low</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="id">RX-04</span>
+          <h3>Pharmacy Preferences</h3>
+          <ul>
+            <li>Preferred pharmacy selection</li>
+            <li>Mail order + generic toggles</li>
+            <li>CTA: Run Cost Optimization</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="id">RX-05</span>
+          <h3>Simulation Running</h3>
+          <ul>
+            <li>Comparing plans in ZIP</li>
+            <li>Calculating premium + co-pays + OOP</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="id">RX-06</span>
+          <h3>Results (Top 3 Plans)</h3>
+          <ul>
+            <li>Hero annual cost estimate</li>
+            <li>Plan cards with savings vs baseline</li>
+            <li>CTA: View Plan Details</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="transparency">
+      <h2>Plan Transparency Score</h2>
+      <p class="muted">Differentiate with quality and trust, not just plan coverage breadth.</p>
+      <div class="cards">
+        <article class="card">
+          <span class="id">TS-01</span>
+          <h3>Plan Detail + Grade Snapshot</h3>
+          <ul>
+            <li>Grade badge (A/B/C) and confidence level</li>
+            <li>Entry point to score explanation</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="id">TS-02</span>
+          <h3>Grade Breakdown</h3>
+          <ul>
+            <li>Network stability</li>
+            <li>Formulary stability</li>
+            <li>Claims friction proxy + support quality</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="id">TS-03</span>
+          <h3>Compare Plans</h3>
+          <ul>
+            <li>Cost, grade, med fit, pharmacy fit</li>
+            <li>CTA: Choose Plan or Talk to Advocate</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="id">TS-04</span>
+          <h3>Recommendation Explanation</h3>
+          <ul>
+            <li>Three plain-English recommendation reasons</li>
+            <li>What might change recommendation</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="enrollment">
+      <h2>Enrollment Handoff</h2>
+      <p class="muted">Flexible conversion path: advisor now, schedule later, or continue online.</p>
+      <div class="cards">
+        <article class="card">
+          <span class="id">EN-01</span>
+          <h3>Next Step Choice</h3>
+          <ul>
+            <li>Talk now / schedule / continue online</li>
+            <li>Persistent help CTA in footer or floating action</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="id">EN-02</span>
+          <h3>Appointment Booking</h3>
+          <ul>
+            <li>Slot picker + channel preference</li>
+            <li>Reminder opt-in before confirmation</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="id">EN-03</span>
+          <h3>Confirmation</h3>
+          <ul>
+            <li>Booking details + prep checklist</li>
+            <li>Route to post-enrollment dashboard</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="retention">
+      <h2>Check-Up Retention Bot</h2>
+      <p class="muted">Post-enrollment value loop to defend retention and expand lifetime value.</p>
+      <div class="cards">
+        <article class="card">
+          <span class="id">CK-01</span>
+          <h3>Member Dashboard</h3>
+          <ul>
+            <li>Current plan snapshot</li>
+            <li>YTD savings and last check-up date</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="id">CK-02</span>
+          <h3>Alert Feed</h3>
+          <ul>
+            <li>Generic availability alerts</li>
+            <li>Formulary/pharmacy changes</li>
+            <li>Savings estimate per alert card</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="id">CK-03</span>
+          <h3>Alert Detail + Action</h3>
+          <ul>
+            <li>What changed and why it matters</li>
+            <li>CTA: connect to advocate / apply change</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="id">CK-04</span>
+          <h3>Communication Preferences</h3>
+          <ul>
+            <li>Email / SMS / push toggles</li>
+            <li>Frequency, quiet hours, opt-out controls</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="prototype">
+      <h2>Prototype Wiring (Tap Path)</h2>
+      <div class="flow">
+        <ol>
+          <li>SI-01 Start -> SI-02 -> SI-03 -> SI-04</li>
+          <li>SI-04 Add Medications -> RX-01 -> RX-02 -> RX-03 -> RX-04 -> RX-05 -> RX-06</li>
+          <li>RX-06 View Plan Details -> TS-01 -> TS-02 -> TS-03 -> TS-04</li>
+          <li>TS-03 Choose Plan -> EN-01 -> EN-02 -> EN-03</li>
+          <li>EN-03 Go to dashboard -> CK-01 -> CK-02 -> CK-03 and CK-04</li>
+          <li>Global CTA on every screen: "Need help now?" -> EN-01</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="components">
+      <h2>Reusable Component Specs</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Key Variants</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Button</td>
+            <td>Primary, Secondary, Tertiary; Default/Loading/Disabled</td>
+            <td>44px/48px heights with optional leading/trailing icons.</td>
+          </tr>
+          <tr>
+            <td>Question Card</td>
+            <td>Single select, multi select, text, numeric</td>
+            <td>Includes progress meter and "Why we ask this" panel.</td>
+          </tr>
+          <tr>
+            <td>Plan Card</td>
+            <td>Default, highlighted recommendation, compare mode</td>
+            <td>Shows monthly premium, annual OOP, savings, grade, CTA.</td>
+          </tr>
+          <tr>
+            <td>Grade Badge</td>
+            <td>A/B/C/D with confidence tooltip</td>
+            <td>Paired with breakdown table for explainability.</td>
+          </tr>
+          <tr>
+            <td>Cost Breakdown Accordion</td>
+            <td>Collapsed, expanded, loading</td>
+            <td>Premium, deductible, co-pays, coinsurance, total.</td>
+          </tr>
+          <tr>
+            <td>Alert Card</td>
+            <td>Generic, formulary, pharmacy, annual review</td>
+            <td>Includes projected impact and action CTA.</td>
+          </tr>
+          <tr>
+            <td>Consent Block</td>
+            <td>SMS, email, push combinations</td>
+            <td>Versioned compliance copy and links to terms/privacy.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin-top: 10px;">
+        <span class="tag success">Accessibility: 16px+ body text, high contrast, 44px targets</span>
+        <span class="tag warning">Compliance: HIPAA/TCPA/CMS language must be versioned in handoff</span>
+      </p>
+    </section>
+
+    <footer>
+      SVG AI Health Advocate wireframe reference - standalone HTML review artifact
+    </footer>
+  </div>
+</body>
+</html>
